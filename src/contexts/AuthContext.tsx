@@ -68,8 +68,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) return { error: error.message };
     if (!data.user) return { error: 'Registration failed' };
 
+    const user = data.user;
+    let session = data.session;
+
+    if (!session) {
+      const signInResult = await supabase.auth.signInWithPassword({ email, password });
+      if (signInResult.error) {
+        return { error: 'Inscription réussie, mais la création du profil a échoué. Vérifiez votre email et confirmez votre compte.' };
+      }
+      session = signInResult.data.session;
+    }
+
+    if (!session) {
+      return { error: 'Impossible de créer le profil. Veuillez confirmer votre email puis vous reconnecter.' };
+    }
+
     const { error: profileError } = await supabase.from('profiles').insert({
-      id: data.user.id,
+      id: user.id,
       ...profileData,
     });
 
