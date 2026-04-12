@@ -28,7 +28,7 @@ export function OrderDetailPage() {
   useEffect(() => {
     if (!id) return;
     fetchOrder(id).then(o => { setOrder(o); setLoading(false); });
-  }, [id]);
+  }, [id, fetchOrder]);
 
   const handleAction = async (status: string) => {
     if (!order) return;

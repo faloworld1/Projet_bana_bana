@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
 import type { Product } from '../types';
 
@@ -60,8 +60,6 @@ export function useProducts() {
     if (error) return { error: error.message };
     return { error: null };
   }, []);
-
-  useEffect(() => { fetchProducts(); }, [fetchProducts]);
 
   return { products, loading, fetchProducts, fetchMyProducts, fetchProduct, createProduct, updateProduct, deleteProduct };
 }

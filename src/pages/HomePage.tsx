@@ -29,7 +29,7 @@ export function HomePage() {
     }
     fetchPrices(new Date().toISOString().split('T')[0]);
     if (profile) fetchOrders(profile.id, profile.role as 'farmer' | 'buyer');
-  }, [profile]);
+  }, [profile, fetchMyProducts, fetchProducts, fetchPrices, fetchOrders]);
 
   useEffect(() => { setRecentProducts(products.slice(0, 6)); }, [products]);
   useEffect(() => { setTodayPrices(prices.slice(0, 6)); }, [prices]);

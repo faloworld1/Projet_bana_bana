@@ -24,7 +24,7 @@ export function OrdersPage() {
 
   useEffect(() => {
     if (profile) fetchOrders(profile.id, profile.role as 'farmer' | 'buyer');
-  }, [profile]);
+  }, [profile, fetchOrders]);
 
   const activeStatuses = ['pending', 'confirmed'];
   const filtered = orders.filter(o =>
