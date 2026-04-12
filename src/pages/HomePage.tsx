@@ -10,22 +10,6 @@ import { formatPrice } from '../lib/utils';
 import { CROP_LABELS } from '../lib/constants';
 import type { Product, MarketPrice } from '../types';
 
-function StatCard({ label, value, color, icon }: { label: string; value: string; color: string; icon: string }) {
-  return (
-    <div style={{
-      background: 'white',
-      borderRadius: 14,
-      padding: '14px 16px',
-      boxShadow: '0 1px 3px rgba(0,0,0,0.07)',
-      border: `1.5px solid ${color}20`,
-      flex: 1,
-    }}>
-      <div style={{ fontSize: 22, marginBottom: 4 }}>{icon}</div>
-      <div style={{ fontSize: 18, fontWeight: 700, color }}>{value}</div>
-      <div style={{ fontSize: 11, color: '#6b7280', marginTop: 2 }}>{label}</div>
-    </div>
-  );
-}
 
 export function HomePage() {
   const { profile } = useAuth();
@@ -60,79 +44,47 @@ export function HomePage() {
   return (
     <div style={{ paddingBottom: 80 }}>
       {/* Hero banner */}
-      <div style={{
-        background: 'linear-gradient(135deg, #16a34a 0%, #166534 100%)',
-        padding: '20px 16px 28px',
-        color: 'white',
-        position: 'relative',
-        overflow: 'hidden',
-      }}>
-        <div style={{
-          position: 'absolute', right: -20, top: -20,
-          width: 140, height: 140,
-          background: 'rgba(255,255,255,0.06)',
-          borderRadius: '50%',
-        }} />
-        <div style={{
-          position: 'absolute', right: 40, bottom: -30,
-          width: 80, height: 80,
-          background: 'rgba(255,255,255,0.04)',
-          borderRadius: '50%',
-        }} />
-        <p style={{ fontSize: 13, opacity: 0.8, marginBottom: 4 }}>
+      <div className="bg-gradient-to-br from-green-600 to-green-800 p-5 px-4 pb-7 text-white relative overflow-hidden">
+        <div className="absolute -right-5 -top-5 w-36 h-36 bg-white/6 rounded-full" />
+        <div className="absolute right-10 -bottom-8 w-20 h-20 bg-white/4 rounded-full" />
+        <p className="text-xs opacity-80 mb-1">
           {greeting} {new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}
         </p>
-        <h2 style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
+        <h2 className="text-xl font-bold leading-tight">
           {t('welcome', { name: profile?.full_name?.split(' ')[0] || '' })} 👋
         </h2>
-        <p style={{ fontSize: 13, opacity: 0.75, marginTop: 4 }}>
+        <p className="text-xs opacity-75 mt-1">
           {isFarmer ? '🌱 Agriculteur' : '🛒 Acheteur'} · {profile?.location}
         </p>
 
         {/* Stats rapides */}
-        <div style={{ display: 'flex', gap: 10, marginTop: 20 }}>
-          <div style={{
-            flex: 1, background: 'rgba(255,255,255,0.15)', borderRadius: 12,
-            padding: '10px 14px', backdropFilter: 'blur(10px)',
-          }}>
-            <div style={{ fontSize: 20, fontWeight: 700 }}>{products.length}</div>
-            <div style={{ fontSize: 11, opacity: 0.85 }}>
+        <div className="flex gap-2.5 mt-5">
+          <div className="flex-1 bg-white/15 rounded-xl p-2.5 backdrop-blur-md">
+            <div className="text-xl font-bold">{products.length}</div>
+            <div className="text-xs opacity-85">
               {isFarmer ? 'Mes produits' : 'Disponibles'}
             </div>
           </div>
-          <div style={{
-            flex: 1, background: 'rgba(255,255,255,0.15)', borderRadius: 12,
-            padding: '10px 14px', backdropFilter: 'blur(10px)',
-          }}>
-            <div style={{ fontSize: 20, fontWeight: 700 }}>{activeOrders}</div>
-            <div style={{ fontSize: 11, opacity: 0.85 }}>Commandes actives</div>
+          <div className="flex-1 bg-white/15 rounded-xl p-2.5 backdrop-blur-md">
+            <div className="text-xl font-bold">{activeOrders}</div>
+            <div className="text-xs opacity-85">Commandes actives</div>
           </div>
-          <div style={{
-            flex: 1, background: pendingOrders > 0 ? 'rgba(251,191,36,0.25)' : 'rgba(255,255,255,0.15)',
-            borderRadius: 12, padding: '10px 14px', backdropFilter: 'blur(10px)',
-            border: pendingOrders > 0 ? '1px solid rgba(251,191,36,0.4)' : 'none',
-          }}>
-            <div style={{ fontSize: 20, fontWeight: 700 }}>{pendingOrders}</div>
-            <div style={{ fontSize: 11, opacity: 0.85 }}>En attente</div>
+          <div className={`flex-1 rounded-xl p-2.5 backdrop-blur-md ${pendingOrders > 0 ? 'bg-yellow-400/25 border border-yellow-400/4' : 'bg-white/15'}`}>
+            <div className="text-xl font-bold">{pendingOrders}</div>
+            <div className="text-xs opacity-85">En attente</div>
           </div>
         </div>
       </div>
 
-      <div style={{ padding: '16px 16px 0', display: 'flex', flexDirection: 'column', gap: 20 }}>
+      <div className="p-4 pt-0 flex flex-col gap-5">
         {/* Alerte commandes en attente */}
         {pendingOrders > 0 && (
           <button
             onClick={() => navigate('/orders')}
-            className="touchable"
-            style={{
-              display: 'flex', alignItems: 'center', gap: 10,
-              background: '#fffbeb', border: '1px solid #fcd34d',
-              borderRadius: 12, padding: '12px 14px', width: '100%',
-              cursor: 'pointer', textAlign: 'left',
-            }}
+            className="touchable flex items-center gap-2.5 bg-yellow-50 border border-yellow-300 rounded-xl p-3 w-full cursor-pointer text-left"
           >
             <AlertCircle size={18} color="#d97706" />
-            <span style={{ flex: 1, fontSize: 13, color: '#92400e', fontWeight: 500 }}>
+            <span className="flex-1 text-xs text-amber-800 font-medium">
               {pendingOrders} commande{pendingOrders > 1 ? 's' : ''} en attente de traitement
             </span>
             <ArrowRight size={16} color="#d97706" />
@@ -143,15 +95,7 @@ export function HomePage() {
         {isFarmer && (
           <button
             onClick={() => navigate('/my-products/add')}
-            className="touchable"
-            style={{
-              display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-              background: 'linear-gradient(135deg, #16a34a, #15803d)',
-              color: 'white', border: 'none', borderRadius: 14,
-              padding: '15px', width: '100%',
-              fontSize: 15, fontWeight: 600, cursor: 'pointer',
-              boxShadow: '0 4px 12px rgba(22,163,74,0.35)',
-            }}
+            className="touchable bg-gradient-to-br from-green-600 to-green-700 text-white border-none rounded-xl p-4 w-full text-sm font-semibold cursor-pointer shadow-lg shadow-green-600/35"
           >
             <Plus size={20} />
             {t('add_product')}
@@ -160,19 +104,14 @@ export function HomePage() {
 
         {/* Produits récents */}
         <section>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <h3 style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 600 }}>
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="flex items-center gap-1.5 text-sm font-semibold">
               <ShoppingBag size={17} color="#16a34a" />
               {isFarmer ? t('my_products') : t('browse_products')}
             </h3>
             <button
               onClick={() => navigate(isFarmer ? '/my-products' : '/products')}
-              className="touchable"
-              style={{
-                display: 'flex', alignItems: 'center', gap: 4,
-                color: '#16a34a', fontSize: 13, fontWeight: 500,
-                background: 'none', border: 'none', cursor: 'pointer',
-              }}
+              className="touchable flex items-center gap-1 text-green-600 text-sm font-medium bg-none border-none cursor-pointer"
             >
               Tout voir <ArrowRight size={14} />
             </button>
@@ -188,50 +127,34 @@ export function HomePage() {
               ))}
             </div>
           ) : recentProducts.length === 0 ? (
-            <div style={{
-              textAlign: 'center', padding: '32px 16px',
-              background: 'white', borderRadius: 14,
-              color: '#9ca3af', fontSize: 14,
-            }}>
-              <Package size={40} style={{ margin: '0 auto 8px', opacity: 0.3 }} />
+            <div className="text-center p-8 bg-white rounded-xl text-gray-400 text-sm">
+              <Package size={40} className="mx-auto mb-2 opacity-30" />
               <p>{t('no_products')}</p>
             </div>
           ) : (
-            <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 4 }}>
+            <div className="flex gap-2.5 overflow-x-auto pb-1">
               {recentProducts.map(p => (
                 <div
                   key={p.id}
-                  className="touchable"
+                  className="touchable min-w-36 bg-white rounded-xl overflow-hidden flex-shrink-0 shadow-sm border border-green-50 cursor-pointer"
                   onClick={() => navigate(isFarmer ? `/my-products/${p.id}/edit` : `/products/${p.id}`)}
-                  style={{
-                    minWidth: 148, background: 'white',
-                    borderRadius: 14, overflow: 'hidden', flexShrink: 0,
-                    boxShadow: '0 1px 4px rgba(0,0,0,0.08)',
-                    border: '1px solid #f0fdf4',
-                    cursor: 'pointer',
-                  }}
                 >
                   {p.photo_url ? (
-                    <img src={p.photo_url} alt="" style={{ width: '100%', height: 100, objectFit: 'cover' }} loading="lazy" />
+                    <img src={p.photo_url} alt="" className="w-full h-24 object-cover" loading="lazy" />
                   ) : (
-                    <div style={{
-                      width: '100%', height: 100,
-                      background: 'linear-gradient(135deg, #f0fdf4, #dcfce7)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: 36,
-                    }}>
+                    <div className="w-full h-24 bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center text-3xl">
                       🌿
                     </div>
                   )}
-                  <div style={{ padding: '8px 10px 10px' }}>
-                    <p style={{ fontSize: 10, color: '#6b7280', marginBottom: 2 }}>
+                  <div className="p-2 px-2.5 pb-2.5">
+                    <p className="text-xs text-gray-500 mb-0.5">
                       {CROP_LABELS[p.crop_type]?.[locale] || p.crop_type}
                     </p>
-                    <p style={{ fontSize: 13, fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <p className="text-sm font-semibold overflow-hidden text-ellipsis whitespace-nowrap">
                       {p.title}
                     </p>
-                    <p style={{ fontSize: 13, color: '#16a34a', fontWeight: 700, marginTop: 4 }}>
-                      {formatPrice(p.price_per_unit)}<span style={{ fontWeight: 400, fontSize: 10, color: '#6b7280' }}>/{p.unit}</span>
+                    <p className="text-sm text-green-600 font-bold mt-1">
+                      {formatPrice(p.price_per_unit)}<span className="font-normal text-xs text-gray-500">/{p.unit}</span>
                     </p>
                   </div>
                 </div>
@@ -242,53 +165,41 @@ export function HomePage() {
 
         {/* Prix du marché */}
         <section>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-            <h3 style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 15, fontWeight: 600 }}>
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="flex items-center gap-1.5 text-sm font-semibold">
               <TrendingUp size={17} color="#16a34a" />
               {t('today_prices')}
             </h3>
             <button
               onClick={() => navigate('/market-prices')}
-              className="touchable"
-              style={{
-                display: 'flex', alignItems: 'center', gap: 4,
-                color: '#16a34a', fontSize: 13, fontWeight: 500,
-                background: 'none', border: 'none', cursor: 'pointer',
-              }}
+              className="touchable flex items-center gap-1 text-green-600 text-sm font-medium bg-none border-none cursor-pointer"
             >
               Tout voir <ArrowRight size={14} />
             </button>
           </div>
 
-          <div style={{ background: 'white', borderRadius: 14, overflow: 'hidden', boxShadow: '0 1px 4px rgba(0,0,0,0.07)' }}>
+          <div className="bg-white rounded-xl overflow-hidden shadow-sm">
             {mLoading ? (
-              <div style={{ padding: 16 }}>
+              <div className="p-4">
                 {[1,2,3].map(i => (
-                  <div key={i} className="pulse" style={{
-                    height: 16, background: '#f3f4f6',
-                    borderRadius: 8, marginBottom: 12, width: i === 3 ? '60%' : '100%',
-                  }} />
+                  <div key={i} className="pulse h-4 bg-gray-100 rounded mb-3" style={{ width: i === 3 ? '60%' : '100%' }} />
                 ))}
               </div>
             ) : todayPrices.length === 0 ? (
-              <p style={{ padding: '20px 16px', textAlign: 'center', color: '#9ca3af', fontSize: 14 }}>
+              <p className="p-5 text-center text-gray-400 text-sm">
                 {t('no_results')}
               </p>
             ) : (
               todayPrices.map((mp, i) => (
-                <div key={mp.id} style={{
-                  display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                  padding: '12px 16px',
-                  borderBottom: i < todayPrices.length - 1 ? '1px solid #f9fafb' : 'none',
-                }}>
+                <div key={mp.id} className={`flex justify-between items-center p-3 ${i < todayPrices.length - 1 ? 'border-b border-gray-50' : ''}`}>
                   <div>
-                    <span style={{ fontSize: 14, fontWeight: 500 }}>
+                    <span className="text-sm font-medium">
                       {CROP_LABELS[mp.crop_type]?.[locale] || mp.crop_type}
                     </span>
-                    <span style={{ fontSize: 11, color: '#9ca3af', marginLeft: 6 }}>{mp.market_name}</span>
+                    <span className="text-xs text-gray-400 ml-1.5">{mp.market_name}</span>
                   </div>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: '#16a34a' }}>
-                    {formatPrice(mp.price_per_kg)}<span style={{ fontSize: 10, fontWeight: 400, color: '#6b7280' }}>/kg</span>
+                  <span className="text-sm font-bold text-green-600">
+                    {formatPrice(mp.price_per_kg)}<span className="font-normal text-xs text-gray-500">/kg</span>
                   </span>
                 </div>
               ))

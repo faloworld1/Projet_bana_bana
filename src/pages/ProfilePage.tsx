@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LogOut, User, Phone, MapPin, Globe, ChevronRight, Star, Package, ShoppingBag } from 'lucide-react';
+import { LogOut, User, Phone, MapPin, Globe, ChevronRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { LOCATIONS } from '../lib/constants';
