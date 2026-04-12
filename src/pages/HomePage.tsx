@@ -93,13 +93,39 @@ export function HomePage() {
 
         {/* CTA Farmer */}
         {isFarmer && (
-          <button
-            onClick={() => navigate('/my-products/add')}
-            className="touchable bg-gradient-to-br from-green-600 to-green-700 text-white border-none rounded-xl p-4 w-full text-sm font-semibold cursor-pointer shadow-lg shadow-green-600/35"
-          >
-            <Plus size={20} />
-            {t('add_product')}
-          </button>
+          <div className="space-y-4">
+            <button
+              type="button"
+              onClick={() => navigate('/my-products/add')}
+              className="touchable bg-gradient-to-br from-green-600 to-green-700 text-white border-none rounded-xl p-4 w-full text-sm font-semibold cursor-pointer shadow-lg shadow-green-600/35"
+            >
+              <Plus size={20} />
+              {t('add_product')}
+            </button>
+
+            <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-4">
+              <div className="flex flex-col gap-2 mb-3">
+                <p className="text-sm font-semibold">{t('producer_section_title')}</p>
+                <p className="text-sm text-gray-500">{t('producer_section_subtitle')}</p>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate('/my-products')}
+                  className="touchable rounded-2xl border border-gray-200 px-3 py-3 text-left text-sm font-medium text-gray-700 bg-gray-50"
+                >
+                  {t('view_my_products')}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/my-products/add')}
+                  className="touchable rounded-2xl bg-green-50 border border-green-200 px-3 py-3 text-left text-sm font-medium text-green-700"
+                >
+                  {t('add_photo_price')}
+                </button>
+              </div>
+            </div>
+          </div>
         )}
 
         {/* Produits récents */}

@@ -45,6 +45,7 @@ export function BottomNav() {
         return (
           <button
             key={path}
+            type="button"
             onClick={() => navigate(path)}
             className="touchable"
             style={{

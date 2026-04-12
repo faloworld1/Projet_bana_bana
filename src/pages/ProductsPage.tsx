@@ -50,12 +50,13 @@ export function ProductsPage() {
               }}
             />
             {search && (
-              <button onClick={() => setSearch('')} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af' }}>
+              <button type="button" onClick={() => setSearch('')} style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#9ca3af' }}>
                 <X size={14} />
               </button>
             )}
           </div>
           <button
+            type="button"
             onClick={() => setShowFilters(!showFilters)}
             style={{
               padding: '10px 14px', borderRadius: 12, cursor: 'pointer',

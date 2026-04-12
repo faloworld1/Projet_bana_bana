@@ -77,5 +77,9 @@
   "error_generic": "Une erreur est survenue",
   "confirm_order": "Confirmer la commande?",
   "order_note_placeholder": "Ajouter une note pour le vendeur...",
+  "add_photo_price": "Ajouter photo et prix",
+  "view_my_products": "Voir mes produits",
+  "producer_section_title": "Ajoutez vos produits en quelques clics",
+  "producer_section_subtitle": "Téléversez une photo, indiquez un prix et une quantité pour vendre rapidement.",
   "language": "Langue"
 }

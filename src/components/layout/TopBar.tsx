@@ -1,10 +1,12 @@
 import { Bell } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useAuth } from '../../contexts/AuthContext';
 
 export function TopBar() {
   const { locale, setLocale } = useLanguage();
   const { profile } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <header style={{
@@ -54,16 +56,20 @@ export function TopBar() {
         >
           {locale === 'fr' ? '🇸🇳 WO' : '🇫🇷 FR'}
         </button>
-        <button style={{
-          background: 'rgba(255,255,255,0.15)',
-          border: 'none',
-          color: 'white',
-          width: 34, height: 34,
-          borderRadius: 10,
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          cursor: 'pointer',
-          position: 'relative',
-        }}>
+        <button
+          type="button"
+          onClick={() => navigate('/profile')}
+          style={{
+            background: 'rgba(255,255,255,0.15)',
+            border: 'none',
+            color: 'white',
+            width: 34, height: 34,
+            borderRadius: 10,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            cursor: 'pointer',
+            position: 'relative',
+          }}
+        >
           <Bell size={18} />
           <span style={{
             position: 'absolute', top: 6, right: 6,

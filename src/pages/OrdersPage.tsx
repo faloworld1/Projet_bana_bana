@@ -44,6 +44,7 @@ export function OrdersPage() {
           {(['active', 'completed'] as const).map(tb => (
             <button
               key={tb}
+              type="button"
               onClick={() => setTab(tb)}
               style={{
                 flex: 1, padding: '10px', borderRadius: 10, border: 'none',
