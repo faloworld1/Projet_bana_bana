@@ -36,16 +36,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session: s } }) => {
-      setSession(s);
-      if (s?.user?.id) fetchProfile(s.user.id);
-      setLoading(false);
-    });
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, s) => {
+    const loadSession = async () => {
+      const { data: { session: s } } = await supabase.auth.getSession();
       setSession(s);
       if (s?.user?.id) {
-        fetchProfile(s.user.id);
+        setLoading(true);
+        await fetchProfile(s.user.id);
+      } else {
+        setProfile(null);
+      }
+      setLoading(false);
+    };
+
+    loadSession();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(async (_event, s) => {
+      setSession(s);
+      if (s?.user?.id) {
+        setLoading(true);
+        await fetchProfile(s.user.id);
+        setLoading(false);
       } else {
         setProfile(null);
       }
@@ -89,6 +99,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     if (profileError) return { error: profileError.message };
+
+    await fetchProfile(user.id);
     return { error: null };
   };
 

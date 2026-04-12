@@ -14,6 +14,7 @@ import { OrderDetailPage } from '../pages/OrderDetailPage';
 import { MarketPricesPage } from '../pages/MarketPricesPage';
 import { AdminPricesPage } from '../pages/AdminPricesPage';
 import { ProfilePage } from '../pages/ProfilePage';
+import { SellerProfilePage } from '../pages/SellerProfilePage';
 import { Spinner } from '../components/ui/Spinner';
 import type { ReactNode } from 'react';
 
@@ -42,6 +43,7 @@ export function AppRouter() {
           <Route path="market-prices" element={<MarketPricesPage />} />
           <Route path="admin/prices" element={<AdminPricesPage />} />
           <Route path="profile" element={<ProfilePage />} />
+          <Route path="farmers/:id" element={<SellerProfilePage />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

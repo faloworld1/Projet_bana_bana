@@ -79,15 +79,32 @@ export function ProductDetailPage() {
           {product.farmer && <p><span className="text-gray-500">{t('farmer_info')}:</span> {product.farmer.full_name}</p>}
         </div>
 
-        {product.farmer?.phone && (
-          <a
-            href={buildWhatsAppLink(product.farmer.phone, product.title)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 bg-green-500 text-white px-4 py-3 rounded-lg font-medium w-full"
-          >
-            <MessageCircle size={18} /> {t('contact_whatsapp')}
-          </a>
+        {product.farmer && (
+          <div className="space-y-3 rounded-3xl border border-gray-100 p-4 bg-gray-50">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs text-gray-500">{t('seller')}</p>
+                <p className="font-semibold">{product.farmer.full_name}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate(`/farmers/${product.farmer_id}`)}
+                className="rounded-2xl border border-green-200 px-3 py-2 text-sm font-semibold text-green-700"
+              >
+                {t('view_seller')}
+              </button>
+            </div>
+            {product.farmer.phone && (
+              <a
+                href={buildWhatsAppLink(product.farmer.phone, product.title)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 bg-green-500 text-white px-4 py-3 rounded-lg font-medium w-full"
+              >
+                <MessageCircle size={18} /> {t('contact_whatsapp')}
+              </a>
+            )}
+          </div>
         )}
 
         {isBuyer && (
